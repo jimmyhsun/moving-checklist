@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+/* ---- 主題色 & 全域樣式 ---- */
+@theme {
+  --font-sans: 'Noto Sans TC', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --color-brand-50: #fdf4ff;
+  --color-brand-100: #fae8ff;
+  --color-brand-200: #f5d0fe;
+  --color-brand-300: #f0abfc;
+  --color-brand-400: #e879f9;
+  --color-brand-500: #d946ef;
+  --color-brand-600: #c026d3;
+  --color-brand-700: #a21caf;
+}
+
+/* 深色模式使用 class 觸發 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body,
+#app {
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: #1f2937;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #fce7f3 0%, transparent 60%),
+    radial-gradient(1000px 500px at 110% 10%, #ddd6fe 0%, transparent 55%),
+    linear-gradient(180deg, #fff7ed 0%, #fef2f2 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  color: #e5e7eb;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #4c1d95 0%, transparent 60%),
+    radial-gradient(1000px 500px at 110% 10%, #831843 0%, transparent 55%),
+    linear-gradient(180deg, #0f172a 0%, #111827 100%);
+  background-attachment: fixed;
+}
+
+/* Checkbox 動畫 */
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.25) rotate(-6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+.pop {
+  animation: pop 350ms ease;
+}
+
+/* 完成任務的刪除線動畫 —— 未勾選時完全看不到，勾選後從左滑到右 */
+.line-through-anim {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 55%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  transition: background-size 300ms ease, color 200ms ease;
+}
+
+.line-through-anim.done {
+  background-size: 100% 1.5px;
+}
+
+/* 五彩紙屑 */
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(var(--x, 0), -20vh, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--x-end, 0), 110vh, 0) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: confetti-fall var(--dur, 3s) linear forwards;
+  z-index: 60;
+}
+
+/* 進度條光暈 */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.progress-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+/* 卡片浮起效果 */
+.card {
+  backdrop-filter: blur(10px);
+}
+
+/* 可捲動的細滾動條 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
