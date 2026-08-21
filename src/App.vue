@@ -308,7 +308,7 @@ onMounted(() => (mounted.value = true))
                     >
                   </span>
                   <button
-                    class="opacity-0 group-hover:opacity-100 focus:opacity-100 text-slate-400 hover:text-rose-500 text-sm px-2 py-1 rounded-lg transition"
+                    class="opacity-60 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 text-slate-400 hover:text-rose-500 active:text-rose-500 text-sm px-2 py-1 rounded-lg transition"
                     :aria-label="`刪除 ${item.name}`"
                     @click.prevent="removeItem(cat.id, item)"
                   >
